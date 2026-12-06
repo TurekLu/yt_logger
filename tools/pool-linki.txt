@@ -1,0 +1,52 @@
+# Pula filmów do trybu aktywnego: jedna pozycja na linię.
+#
+#   link ; kategoria (opcjonalnie) ; fragment oczekiwanego tytułu (opcjonalnie)
+#
+# Wystarczy sam link (watch?v=..., youtu.be/..., sam 11-znakowy identyfikator).
+# Tytuł, kanał, kategoria, długość, wyświetlenia i wiek są pobierane z YouTube poleceniem:
+#     node tools/build-pool.mjs
+# Kategorię podajesz tylko wtedy, gdy chcesz nadpisać tę z YouTube.
+# Fragment tytułu po drugim średniku jest zabezpieczeniem: jeśli pobrany tytuł do niego nie pasuje,
+# narzędzie ostrzeże, że link może wskazywać inny film.
+
+
+# --- pozycje testowe z pierwszej wersji ---
+https://www.youtube.com/watch?v=jNQXAC9IVRw ;; Me at the zoo
+https://www.youtube.com/watch?v=dQw4w9WgXcQ ;; Never Gonna Give You Up
+https://www.youtube.com/watch?v=9bZkp7q19f0 ;; GANGNAM STYLE
+https://www.youtube.com/watch?v=kJQP7kiw5Fk ;; Despacito
+
+# --- nauka, technika, wystąpienia ---
+https://www.youtube.com/watch?v=h6fcK_fRYaI ;; Egg
+https://www.youtube.com/watch?v=aircAruvnKk ;; neural network
+https://www.youtube.com/watch?v=w-I6XTVZXww ;; 1/12
+https://www.youtube.com/watch?v=42QuXLucH3Q ;; Research
+https://www.youtube.com/watch?v=iG9CE55wbtY ;; creativity
+https://www.youtube.com/watch?v=qp0HIF3SfI4 ;; great leaders
+https://www.youtube.com/watch?v=UF8uR6Z6KLc ;; Stanford
+https://www.youtube.com/watch?v=arj7oStGLkU ;; procrastinator
+https://www.youtube.com/watch?v=Ks-_Mh1QhMc ;; body language
+https://www.youtube.com/watch?v=iCvmsMzlF7o ;; vulnerability
+
+# --- sport, gry ---
+https://www.youtube.com/watch?v=FHtvDA0W34I ;; Felix
+https://www.youtube.com/watch?v=8X2kIfS6fb8 ;; Cyberpunk
+https://www.youtube.com/watch?v=mLyOj_QD4a4 ;; Leeroy
+
+# --- krótkie metrażowe filmy animowane ---
+https://www.youtube.com/watch?v=aqz-KE-bpKQ ;; Big Buck Bunny
+https://www.youtube.com/watch?v=eRsGyueVLvQ ;; Sintel
+https://www.youtube.com/watch?v=R6MlUcmOul8 ;; Tears of Steel
+
+# --- rozrywka, komedia, wirusowe ---
+https://www.youtube.com/watch?v=_OBlgSz8sSM ;; Charlie
+https://www.youtube.com/watch?v=dMH0bHeiRNg ;; Evolution of Dance
+https://www.youtube.com/watch?v=OQSNhk5ICTI ;; Double Rainbow
+https://www.youtube.com/watch?v=txqiwrbYGrs ;; David After Dentist
+https://www.youtube.com/watch?v=a1Y73sPHKxw ;; Chipmunk
+https://www.youtube.com/watch?v=J---aiyznGQ ;; Keyboard Cat
+
+# --- muzyka ---
+https://www.youtube.com/watch?v=XqZsoesa55w ;; Baby Shark
+https://www.youtube.com/watch?v=RgKAFK5djSk ;; See You Again
+https://www.youtube.com/watch?v=JGwWNGJdvx8 ;; Shape of You

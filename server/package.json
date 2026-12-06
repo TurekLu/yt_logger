@@ -1,0 +1,15 @@
+{
+  "name": "rcl-ingest-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Lokalna usługa pośrednia: przyjmuje partie danych z wtyczki i zapisuje je w MongoDB.",
+  "scripts": {
+    "start": "node src/index.js",
+    "start:memory": "node src/index.js --memory",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "mongodb": "^6.8.0"
+  }
+}

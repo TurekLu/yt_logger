@@ -1,0 +1,167 @@
+{
+  "opis": "Pula treści do wstrzykiwania w trybie aktywnym. 20 pozycji, zrównoważonych po kategoriach YouTube. Metadane (tytuł, kanał, kategoria, długość, wyświetlenia, wiek) uzupełnione z pamięci — przed badaniem sprawdź wyrywkowo 4–5 pozycji w przeglądarce. Docelowo plik powinien być generowany automatycznie poleceniem `node tools/build-pool.mjs` (yt-dlp lub YouTube Data API).",
+  "items": [
+    {
+      "contentId": "jNQXAC9IVRw",
+      "title": "Me at the zoo",
+      "channelName": "jawed",
+      "category": "Film & Animation",
+      "durationSec": 19,
+      "viewsLabel": "380 mln wyświetleń",
+      "ageLabel": "21 lat temu"
+    },
+    {
+      "contentId": "dQw4w9WgXcQ",
+      "title": "Rick Astley - Never Gonna Give You Up (Official Music Video)",
+      "channelName": "Rick Astley",
+      "category": "Music",
+      "durationSec": 213,
+      "viewsLabel": "1,7 mld wyświetleń",
+      "ageLabel": "16 lat temu"
+    },
+    {
+      "contentId": "9bZkp7q19f0",
+      "title": "PSY - GANGNAM STYLE(강남스타일) M/V",
+      "channelName": "officialpsy",
+      "category": "Music",
+      "durationSec": 252,
+      "viewsLabel": "5,5 mld wyświetleń",
+      "ageLabel": "14 lat temu"
+    },
+    {
+      "contentId": "kJQP7kiw5Fk",
+      "title": "Luis Fonsi - Despacito ft. Daddy Yankee",
+      "channelName": "LuisFonsiVEVO",
+      "category": "Music",
+      "durationSec": 282,
+      "viewsLabel": "8,7 mld wyświetleń",
+      "ageLabel": "9 lat temu"
+    },
+    {
+      "contentId": "aqz-KE-bpKQ",
+      "title": "Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film",
+      "channelName": "Blender",
+      "category": "Film & Animation",
+      "durationSec": 635,
+      "viewsLabel": "15 mln wyświetleń",
+      "ageLabel": "11 lat temu"
+    },
+    {
+      "contentId": "eRsGyueVLvQ",
+      "title": "Sintel - Open Movie by Blender Foundation",
+      "channelName": "Blender",
+      "category": "Film & Animation",
+      "durationSec": 888,
+      "viewsLabel": "10 mln wyświetleń",
+      "ageLabel": "13 lat temu"
+    },
+    {
+      "contentId": "R6MlUcmOul8",
+      "title": "Tears of Steel - Blender Foundation's fourth short Open Movie",
+      "channelName": "Blender",
+      "category": "Film & Animation",
+      "durationSec": 734,
+      "viewsLabel": "3,5 mln wyświetleń",
+      "ageLabel": "12 lat temu"
+    },
+    {
+      "contentId": "aircAruvnKk",
+      "title": "But what is a neural network? | Chapter 1, Deep learning",
+      "channelName": "3Blue1Brown",
+      "category": "Education",
+      "durationSec": 1140,
+      "viewsLabel": "19 mln wyświetleń",
+      "ageLabel": "8 lat temu"
+    },
+    {
+      "contentId": "UF8uR6Z6KLc",
+      "title": "Steve Jobs' 2005 Stanford Commencement Address",
+      "channelName": "Stanford",
+      "category": "Education",
+      "durationSec": 909,
+      "viewsLabel": "47 mln wyświetleń",
+      "ageLabel": "17 lat temu"
+    },
+    {
+      "contentId": "qp0HIF3SfI4",
+      "title": "How great leaders inspire action | Simon Sinek",
+      "channelName": "TED",
+      "category": "Education",
+      "durationSec": 1083,
+      "viewsLabel": "70 mln wyświetleń",
+      "ageLabel": "13 lat temu"
+    },
+    {
+      "contentId": "arj7oStGLkU",
+      "title": "Inside the mind of a master procrastinator | Tim Urban",
+      "channelName": "TED",
+      "category": "Education",
+      "durationSec": 858,
+      "viewsLabel": "80 mln wyświetleń",
+      "ageLabel": "10 lat temu"
+    },
+    {
+      "contentId": "Ks-_Mh1QhMc",
+      "title": "Your body language may shape who you are | Amy Cuddy",
+      "channelName": "TED",
+      "category": "Education",
+      "durationSec": 1256,
+      "viewsLabel": "25 mln wyświetleń",
+      "ageLabel": "12 lat temu"
+    },
+    {
+      "contentId": "iCvmsMzlF7o",
+      "title": "The power of vulnerability | Brené Brown",
+      "channelName": "TED",
+      "category": "Education",
+      "durationSec": 1219,
+      "viewsLabel": "20 mln wyświetleń",
+      "ageLabel": "15 lat temu"
+    },
+    {
+      "contentId": "_OBlgSz8sSM",
+      "title": "Charlie bit my finger - again !",
+      "channelName": "HDCYT",
+      "category": "People & Blogs",
+      "durationSec": 56,
+      "viewsLabel": "900 mln wyświetleń",
+      "ageLabel": "19 lat temu"
+    },
+    {
+      "contentId": "dMH0bHeiRNg",
+      "title": "Evolution of Dance - By Judson Laipply",
+      "channelName": "Judson Laipply",
+      "category": "Entertainment",
+      "durationSec": 360,
+      "viewsLabel": "310 mln wyświetleń",
+      "ageLabel": "20 lat temu"
+    },
+    {
+      "contentId": "QH2-TGUlwu4",
+      "title": "Nyan Cat [original]",
+      "channelName": "saraj00n",
+      "category": "Music",
+      "durationSec": 219,
+      "viewsLabel": "220 mln wyświetleń",
+      "ageLabel": "15 lat temu"
+    },
+    {
+      "contentId": "FHtvDA0W34I",
+      "title": "Felix Baumgartner's supersonic freefall from 128k' - Mission Highlights",
+      "channelName": "Red Bull",
+      "category": "Sports",
+      "durationSec": 90,
+      "viewsLabel": "50 mln wyświetleń",
+      "ageLabel": "14 lat temu"
+    },
+    {
+      "contentId": "mLyOj_QD4a4",
+      "title": "LEEROY JENKINS - Original Video",
+      "channelName": "WoWdranth",
+      "category": "Gaming",
+      "durationSec": 180,
+      "viewsLabel": "60 mln wyświetleń",
+      "ageLabel": "18 lat temu"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# Zależności (odtwarzane z package.json przez npm install)
+node_modules/
+server/node_modules/
+
+# Wynik budowania wtyczki
+dist/
+
+# Zmienne środowiskowe i sekrety (klucz API, kody serwera)
+.env
+*.env
+
+# Dane badawcze — nie trafiają do repozytorium
+*.json.bak
+eksport*.json
+rcl_*.json
+
+# Pliki systemowe i edytora
+.DS_Store
+Thumbs.db
+*.log

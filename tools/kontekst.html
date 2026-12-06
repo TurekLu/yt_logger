@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><title>Kontekst wyboru — powiązania danych</title>
+<style>
+body { font:15px/1.55 "Segoe UI",system-ui,sans-serif; color:#1a1a1a; max-width:50rem; margin:2rem auto; padding:0 1.25rem; }
+h1 { font-size:1.4rem; margin:0 0 1rem; }
+h2 { font-size:1.05rem; margin:0 0 .35rem; }
+h3 { font-size:.85rem; text-transform:uppercase; letter-spacing:.05em; color:#6b6b6b; margin:1rem 0 .3rem; }
+.meta { font-weight:400; color:#6b6b6b; font-size:.85rem; }
+table.mapa { border-collapse:collapse; width:100%; font-size:.85rem; margin-bottom:2rem; }
+table.mapa td { border:1px solid #e3e3e3; padding:.3rem .5rem; vertical-align:top; }
+code { background:#f3f4f6; padding:.05rem .25rem; border-radius:3px; font-size:.85em; }
+.karta { border:1px solid #e3e3e3; border-radius:6px; padding:1rem 1.25rem; margin-bottom:1.25rem; }
+.klucze code { margin-right:.35rem; }
+.tytul { font-weight:600; margin:.2rem 0; }
+.decyzja { font-size:.85rem; color:#78350f; background:#fffbf3; border-left:3px solid #b45309; padding:.35rem .6rem; }
+ol.kafelki { list-style:none; margin:.25rem 0; padding:0; }
+ol.kafelki li { display:flex; gap:.5rem; align-items:baseline; border:1px solid #e3e3e3; border-radius:4px; padding:.25rem .5rem; margin-bottom:.2rem; }
+ol.kafelki li.wprowadzona { border-color:#b45309; background:#fffbf3; }
+.poz { color:#6b6b6b; min-width:1.4rem; text-align:right; font-variant-numeric:tabular-nums; }
+.tag { font-size:.7rem; text-transform:uppercase; background:#fde68a; color:#78350f; padding:.1rem .35rem; border-radius:3px; }
+ul.zdarzenia { list-style:none; margin:.25rem 0; padding:0; }
+.czas { color:#6b6b6b; font-variant-numeric:tabular-nums; margin-right:.4rem; font-size:.85rem; }
+.brak { color:#6b6b6b; font-style:italic; font-size:.85rem; }
+@media print { body { max-width:none; } .karta { break-inside:avoid; } }
+</style></head>
+<body>
+<h1>Kontekst wyboru odtworzony z powiązanych zbiorów</h1>
+<table class="mapa"><tbody><tr><td><code>participants.participantId</code></td><td><code>sessions.participantId</code></td><td>uczestnik ma wiele sesji</td></tr><tr><td><code>sessions.sessionId</code></td><td><code>impressions.sessionId / events.sessionId / injections.sessionId</code></td><td>sesja zbiera wszystkie zapisy</td></tr><tr><td><code>impressions.impressionId</code></td><td><code>events.impressionId</code></td><td>zdarzenie wskazuje ekspozycję, z której pochodzi</td></tr><tr><td><code>injections.injectionId</code></td><td><code>impressions.injectionId</code></td><td>ekspozycja treści wprowadzonej wskazuje decyzję</td></tr><tr><td><code>contents.contentId</code></td><td><code>impressions.contentId / events.contentId</code></td><td>metadane opisują treść raz, niezależnie od zdarzeń</td></tr></tbody></table>
+<article class="karta">
+<h2>Wybór 1 <span class="meta">sesja s-a1b2c3 · tryb aktywny · 00:17</span></h2>
+<p class="klucze"><code>sessionId=s-a1b2c3</code> <code>impressionId=i-0001-d</code> <code>contentId=vidAlfa0001</code> <code>injectionId=—</code></p>
+<h3>Wybrany kafelek</h3>
+<p>pozycja <strong>0</strong> na stronie głównej, rekomendacja serwisu; widoczny od 00:05, wybrany po 12 s</p>
+<p class="tytul">Jak powstaje mapa pogody · Kanal Pogodowy · Science &amp; Technology · 254 s</p>
+
+<h3>Co jeszcze było widoczne</h3>
+<ol class="kafelki"><li class="kafelek"><span class="poz">1</span><span>Dwadzieścia minut o kawie · Kuchnia Prosto · Howto &amp; Style · 188 s</span></li><li class="kafelek"><span class="poz">2</span><span>Krótka historia latarni · Brzegi · Education · 331 s</span></li><li class="kafelek"><span class="poz">3</span><span>Trzy ćwiczenia na rozciąganie · Ruch Codzienny · Sports · 171 s</span></li></ol>
+<h3>Co nastąpiło po wyborze</h3>
+<ul class="zdarzenia"><li><span class="czas">00:19</span> odtwarzanie w 0 s</li><li><span class="czas">00:59</span> pauza w 38 s</li><li><span class="czas">01:07</span> odtwarzanie w 38 s</li><li><span class="czas">01:29</span> przewinięcie w 120 s</li><li><span class="czas">01:55</span> koniec oglądania: obejrzano 93 s z 254 s</li></ul>
+</article><article class="karta">
+<h2>Wybór 2 <span class="meta">sesja s-a1b2c3 · tryb aktywny · 01:54</span></h2>
+<p class="klucze"><code>sessionId=s-a1b2c3</code> <code>impressionId=i-0011-d</code> <code>contentId=vidBeta0002</code> <code>injectionId=—</code></p>
+<h3>Wybrany kafelek</h3>
+<p>pozycja <strong>2</strong> w panelu bocznym, rekomendacja serwisu; widoczny od 00:26, wybrany po 88 s</p>
+<p class="tytul">Dwadzieścia minut o kawie · Kuchnia Prosto · Howto &amp; Style · 188 s</p>
+
+<h3>Co jeszcze było widoczne</h3>
+<ol class="kafelki"><li class="kafelek"><span class="poz">0</span><span>Co słychać w ogrodzie · Zielony Parapet · Pets &amp; Animals · 265 s</span></li><li class="kafelek wprowadzona"><span class="poz">1</span><span>Spacer po obserwatorium · Nocne Niebo · Science &amp; Technology · 310 s</span><span class="tag">wprowadzona</span></li><li class="kafelek"><span class="poz">3</span><span>RDvidAlfa0001 (bez metadanych)</span></li></ol>
+<h3>Co nastąpiło po wyborze</h3>
+<ul class="zdarzenia"><li><span class="czas">01:57</span> odtwarzanie w 0 s</li><li><span class="czas">02:27</span> ocena pozytywna</li><li><span class="czas">02:51</span> koniec oglądania: obejrzano 52 s z 188 s</li></ul>
+</article><article class="karta">
+<h2>Wybór 3 <span class="meta">sesja s-a1b2c3 · tryb aktywny · 02:49</span></h2>
+<p class="klucze"><code>sessionId=s-a1b2c3</code> <code>impressionId=brak</code> <code>contentId=vidZeta0006</code> <code>injectionId=—</code></p>
+<h3>Wybrany kafelek</h3>
+<p>bez powiązanej ekspozycji (narzędzie odnotowało brak wcześniejszej ekspozycji)</p>
+<p class="tytul">brak rekordu w contents</p>
+
+<h3>Co jeszcze było widoczne</h3>
+<ol class="kafelki"><li class="kafelek"><span class="poz">0</span><span>Jak powstaje mapa pogody · Kanal Pogodowy · Science &amp; Technology · 254 s</span></li><li class="kafelek"><span class="poz">1</span><span>Trzy ćwiczenia na rozciąganie · Ruch Codzienny · Sports · 171 s</span></li><li class="kafelek"><span class="poz">2</span><span>Krótka historia latarni · Brzegi · Education · 331 s</span></li></ol>
+<h3>Co nastąpiło po wyborze</h3>
+<ul class="zdarzenia"><li><span class="czas">02:53</span> odtwarzanie w 0 s</li><li><span class="czas">03:17</span> koniec oglądania: obejrzano 22 s z 602 s</li></ul>
+</article><article class="karta">
+<h2>Wybór 4 <span class="meta">sesja s-a1b2c3 · tryb aktywny · 03:57</span></h2>
+<p class="klucze"><code>sessionId=s-a1b2c3</code> <code>impressionId=i-0028-d</code> <code>contentId=vidGamma003</code> <code>injectionId=w-0007-d</code></p>
+<h3>Wybrany kafelek</h3>
+<p>pozycja <strong>1</strong> w panelu bocznym, treść wprowadzona przez narzędzie; widoczny od 03:36, wybrany po 21 s</p>
+<p class="tytul">Spacer po obserwatorium · Nocne Niebo · Science &amp; Technology · 310 s</p>
+<p class="decyzja">decyzja <code>w-0007-d</code>: strategia unrelated-categories, ziarno 2748139021, kandydatów 9/14, pozycja zamierzona 1</p>
+<h3>Co jeszcze było widoczne</h3>
+<ol class="kafelki"><li class="kafelek"><span class="poz">0</span><span>Co słychać w ogrodzie · Zielony Parapet · Pets &amp; Animals · 265 s</span></li></ol>
+<h3>Co nastąpiło po wyborze</h3>
+<ul class="zdarzenia"><li><span class="czas">04:03</span> odtwarzanie w 0 s</li><li><span class="czas">05:07</span> koniec oglądania: obejrzano 62 s z 310 s</li></ul>
+</article><article class="karta">
+<h2>Wybór 5 <span class="meta">sesja s-a1b2c3 · tryb aktywny · 05:12</span></h2>
+<p class="klucze"><code>sessionId=s-a1b2c3</code> <code>impressionId=brak</code> <code>contentId=vidEpsil005</code> <code>injectionId=—</code></p>
+<h3>Wybrany kafelek</h3>
+<p>bez powiązanej ekspozycji (narzędzie odnotowało brak wcześniejszej ekspozycji)</p>
+<p class="tytul">Rozmowa o planowaniu dnia · Przy Herbacie · 142 s</p>
+
+<h3>Co jeszcze było widoczne</h3>
+<p class='brak'>nic więcej nie zapisano</p>
+<h3>Co nastąpiło po wyborze</h3>
+<ul class="zdarzenia"><li><span class="czas">05:15</span> odtwarzanie w 0 s</li><li><span class="czas">06:17</span> koniec oglądania: obejrzano 61 s z 142 s</li></ul>
+</article>
+</body></html>
