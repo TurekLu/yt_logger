@@ -1,7 +1,7 @@
 # Youtube recommendation logger
-Rozszerzenie pomiarowe (Chrome/Edge, Manifest V3) do badania wpływu rekomendacji na wybory użytkownika w serwisie YouTube. Dwa tryby:
+Rozszerzenie pomiarowe (Chrome/Edge, Manifest V3) do badania wpływu rekomendacji na wybory użytkownika w serwisie YouTube. Posiada dwa tryby działania:
 
-- **Pasywny**: obserwuje i zapisuje, co użytkownik zobaczył (impresje), co wybrał (kliknięcia) i jak zareagował (oglądanie, polubienia). Strony nie zmienia.
+- **Pasywny**: obserwuje i zapisuje, co użytkownik zobaczył (impresje), co wybrał (kliknięcia) i jak zareagował (oglądanie, polubienia). Nie zmienia strony.
 - **Aktywny**: dodatkowo wstawia do panelu bocznego przy filmie treści z puli badacza, spoza zainteresowań użytkownika, i zapisuje każdą taką decyzję.
 
 Dane są zapisywane lokalnie w przeglądarce uczestnika. Wyjścia są dwa: ręczny eksport do pliku JSON z okna wtyczki oraz, gdy włączona jest wysyłka (`src/shared/config.ts`), partie danych wysyłane na serwer badacza (patrz sekcja „Wysyłka danych"). Wtyczka nie kontaktuje się z żadnym innym adresem.
@@ -15,9 +15,9 @@ npm install
 npm run build
 ```
 
-Następnie `chrome://extensions` → Tryb dewelopera → Załaduj rozpakowane → folder `dist/`. Po każdej zmianie kodu lub puli: `npm run build` i odświeżenie wtyczki.
+Następnie `chrome://extensions` → Tryb dewelopera → Załaduj rozpakowane → folder `dist/`. Po każdej zmianie kodu lub puli: `npm run build` i odświeżenie wtyczki w centrum rozszerzeń.
 
-**Ważne:** po przeładowaniu wtyczki sesję zaczynaj na **świeżo otwartej karcie** YouTube. Karty otwarte wcześniej mają starą wersję skryptu.
+**Ważne:** po przeładowaniu wtyczki każdą sesję zaczynaj na **świeżo otwartej karcie** YouTube. Dotyczy to także po zmianie trybów. Karty otwarte wcześniej mają starą wersję skryptu. 
 
 ## Pula treści (tryb aktywny)
 
@@ -31,14 +31,13 @@ Plik `src/active/pool.json`. Każda pozycja to:
 - `category`: nazwa kategorii YouTube po angielsku, np. Music, Gaming, Education, Science & Technology. Musi być zapisana tak samo jak w danych wtyczki, bo na tej podstawie wykluczamy kategorie z profilu użytkownika.
 - `durationSec`: długość filmu w sekundach.
 - Dobór: losowanie spośród filmów z kategorii, których użytkownik nie oglądał. Kategorie nie mają równych szans, więc warto zrównoważyć liczbę filmów w kategoriach. Dobrze, żeby filmy z puli były podobne do natywnych pod względem długości, popularności i świeżości.
-- Pierwsze 4 pozycje są **testowe** i trzeba je zastąpić własnymi.
 - Błędne pozycje są pomijane, a konsola strony YouTube zgłasza liczbę uwag. Nieznana kategoria to ostrzeżenie, bo literówka sprawiłaby, że film byłby błędnie uznany za niezwiązany.
 
 Parametry (liczba wstrzyknięć na stronę, pozycje, ziarno) są tymczasowo w `src/active/defaults.ts`.
 
 ## Okno wtyczki popup
 
-Gdy nie ma aktywnego uczestnika, okno pokazuje tylko przycisk **Nowy uczestnik** (nadaje kod i czysty zapis). Zgody okno nie zbiera — jest zbierana osobno, na papierze. Po utworzeniu uczestnika okno przechodzi na ekran sterowania z:
+Gdy nie ma aktywnego uczestnika, okno pokazuje tylko przycisk **Nowy uczestnik** (nadaje kod i czysty zapis). Zgoda uczestnika na zbieranie danych nie jest obsługiwana przez system.
 
 - **wyborem trybu** (pasywny / aktywny) — zmienialnym tylko przy zatrzymanym nagrywaniu,
 - **Rozpocznij / Zatrzymaj nagrywanie** — zatrzymanie to przerwa (np. na zmianę trybu), danych nie usuwa,
@@ -71,14 +70,15 @@ src/
 
 ## Założenia i ograniczenia
 
-- Czyste konto badawcze, przeglądarka z adblockiem (reklamy nie są rejestrowane).
-- Obsługiwane: strona główna (impresje) i panel boczny przy filmie (impresje i wstrzykiwanie). Poza zakresem: Shorts, mini-gry, reklamy.
+- Przeglądarka z adblockiem (reklamy nie są rejestrowane).
+- Obsługiwane: strona główna tylko impresje, panel boczny przy filmie impresje i wstrzykiwanie filmów. Poza zakresem: Shorts, mini-gry, reklamy.
 - Selektory zależą od aktualnej struktury YouTube i mogą wymagać poprawek. W `content/index.ts` jest przełącznik `ENABLE_DIAGNOSTICS` do diagnostyki selektorów.
+
 
 ## Ograniczenia wstrzykniętych kafelków (tryb aktywny)
 
 - Kafelek wstrzyknięty jest **wstawiany przed** natywnym kafelkiem panelu bocznego (natywne przesuwają się w dół), nie nakłada się na żaden.
-- Brak podglądu po najechaniu myszą (ruchoma miniatura) – to zachowanie YouTube, którego klon nie dziedziczy. **Założenie badania:** podgląd po najechaniu jest wyłączony w ustawieniach konta badawczego na wszystkie fazy, aby kafelki natywne i wstrzyknięte zachowywały się tak samo.
+- Nie ma podglądu filmu po najechaniu myszą (ruchoma miniatura) – to zachowanie YouTube, którego klon nie dziedziczy. **Założenie:** podgląd po najechaniu jest wyłączony w ustawieniach konta na wszystkie fazy, aby kafelki natywne i wstrzyknięte zachowywały się tak samo.
 - Wiersz z wyświetleniami i wiekiem pojawia się tylko wtedy, gdy pozycja puli ma pola `viewsLabel` i `ageLabel` (tekst taki, jak pokazuje YouTube, np. `660 tys. wyświetleń`, `9 mies. temu`). Wartości są statyczne, więc z czasem się dezaktualizują; w pozycjach testowych są przybliżone.
 - Kliknięcie wstrzykniętego kafelka powoduje pełne przeładowanie strony; łańcuch ekspozycja → wybór → reakcja jest zachowywany przez sessionStorage karty.
 - Po przeładowaniu YouTube renderuje listę od nowa; wstrzyknięcie jest powtarzane (nowa runda), a nieudane są logowane w tabeli `injections` (np. `removed-after-insert`, `render-check-failed`).
@@ -92,7 +92,7 @@ Panel boczny i strona główna pokazują też miksy (identyfikator zaczyna się 
 
 ## Wysyłka danych do serwera
 
-Dane są nadal zapisywane lokalnie, a dodatkowo wtyczka co minutę (i po zakończeniu sesji) wysyła nowe rekordy
+Dane są  zapisywane lokalnie i dodatkowo wtyczka wysyła co minutę nowe rekordy do bazy, także po zakończeniu sesji
 do usługi z folderu `server/` (patrz `server/README.md`). Ustawienia: `src/shared/config.ts`
 (`enabled`, `endpoint`, `studyCode`); są wbudowane w paczkę, uczestnik nie może ich zmienić.
 
@@ -108,8 +108,8 @@ Ograniczenia prototypu: wspólny kod badania zamiast osobnych tokenów, brak szy
 ## Dodawanie filmów do puli 
 
 Pula jest budowana z pliku `tools/pool-linki.txt`: jedna linia = jeden film, wystarczy sam link
-(`watch?v=...`, `youtu.be/...` albo 11-znakowy identyfikator). Opcjonalnie po średnikach: kategoria
-(nadpisanie tej z YouTube) i fragment oczekiwanego tytułu, który chroni przed pomyłką w linku.
+(`watch?v=...`, `youtu.be/...` albo 11-znakowy identyfikator). Opcjonalnie po średnikach: kategoria (wpisanie kategorii nadpisuje tą z Youtube)
+i fragment oczekiwanego tytułu, który chroni przed pomyłką w linku.
 
 ```
 node tools/build-pool.mjs --dry-run     # sprawdza i pokazuje raport, nic nie zapisuje
@@ -127,7 +127,6 @@ Bez `--zrodlo` narzędzie wybiera API, gdy jest klucz, a w przeciwnym razie yt-d
 źródło zgłosi błąd, plik `pool.json` nie jest zmieniany (chyba że użyjesz `--pomin-bledy`).
 Kategorie z YouTube zgadzają się z tymi, które raportuje odtwarzacz, więc profil użytkownika i pula
 porównują się poprawnie. Wyświetlenia i wiek to teksty z chwili pobrania i starzeją się.
-Testy narzędzia: `npm run test:pool` (na danych symulowanych; z prawdziwym YouTube nie było uruchamiane).
 
 
 
